@@ -11,6 +11,23 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <style>
+  #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  #grid > div { width: 100%; min-width: 0;}
+  .control-card, .chart {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
+  padding: 16px;
+  }
+  #checkboxes label { display: inline-block; margin-right: 12px; }
+  .chart { box-sizing: border-box; }
+  #grid { margin-top: 20px; }
+  .chart > div { width: 100%; }
+  body { background: #f7f8fa; }
+  </style>
   
 </head>
   
@@ -29,35 +46,93 @@
   <main class="wide">
 
   <section>
-     <h1>UK devolution dashboard</h1>
-     <p class="intro"></p>
+     <h1>UK devolution dashboard - <span style="color: #86d0bb">loops</span></h1>   
+     <p class="intro">An automated dashboard for building charts from the ....</p>
   </section>
 
   <section>
-    <h2>....</h2>
-    <p>......</p>
+    <h3>Economic activity rate across UK regions</h3>
+     <p>Tick up to 6 regions to compare. Data: ONS Labour Force Survey, ages 16–64, seasonally adjusted.
+     <a href="https://colab.research.google.com/drive/1VUUACi4MfV6uCUfZmTxDRUqmwepQimyr?usp=sharing">notebook tbc</a></p>
+     
+     <!-- empty div for looping -->
+       <div id="checkboxes" class="control-card"></div> 
+       <div id="grid"></div> 
+       
+       <script>
+       const baseUrl = "https://raw.githubusercontent.com/Fafyfah/Fafyfah.github.io/refs/heads/main/ons_lms/ons_econ_active_";
+       const regions = ["North_East", "North_West", "Yorks_and_Humber", "East_Midlands", "West_Midlands",
+                     "East_of_England", "London", "South_East", "South_West", "England",
+                     "Wales", "Scotland", "Northern_Ireland", "Great_Britain", "UK"];
+       const defaults = ["North_East", "London", "England", "Wales", "Scotland", "Northern_Ireland"];
+       const maxSelected = 6;
 
-    </div>
+       const boxDiv = document.getElementById("checkboxes");
+       const grid = document.getElementById("grid");
+
+       // Loop 1: build the checkboxes
+       for (const region of regions) {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = region;
+        box.checked = defaults.includes(region);
+        box.addEventListener("change", drawCharts);
+        label.append(box, " " + region.replaceAll("_", " "));
+        boxDiv.append(label);
+       }
+
+       // Loop 2: one embed function, run once per ticked region
+       function drawCharts() {
+        const boxes = [...boxDiv.querySelectorAll("input")];
+        const selected = boxes.filter(b => b.checked).map(b => b.value);
+        // disable unticked boxes once 6 are chosen
+        boxes.forEach(b => b.disabled = !b.checked && selected.length >= maxSelected);
+
+        grid.innerHTML = "";
+        for (const region of selected) {
+          const card = document.createElement("div");
+          card.className = "chart";
+          const div = document.createElement("div");
+          card.append(div);
+          grid.append(card);
+
+          const spec = {
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "config": { "axis": { "gridOpacity": 0.4 } },
+          "title": `${region.replaceAll("_", " ")}`,
+          "width": "container",
+          "height": 200,
+          "autosize": { "type": "fit", "contains": "padding" },
+          "data": {
+            "url": baseUrl + region + ".json",
+            "format": { "type": "json", "property": "quarters", "parse": { "value": "number" } }
+          },
+          // Turn year + "Q1" into a real date (months are 0-indexed)
+          "transform": [{
+            "calculate": "datetime(toNumber(datum.year), (toNumber(replace(datum.quarter, 'Q', '')) - 1) * 3, 1)",
+            "as": "qdate"
+          }],
+          "mark": "line",
+          "encoding": {
+            "x": { "field": "qdate", "type": "temporal", "title": null },
+            "y": { "field": "value", "type": "quantitative", "title": null,
+                   "scale": { "domain": [60, 85] } },   // same scale on every chart
+            "tooltip": [
+              { "field": "qdate", "type": "temporal", "timeUnit": "yearquarter", "title": "Quarter" },
+              { "field": "value", "type": "quantitative", "title": "Rate (%)" }
+            ]
+          }
+        };
+
+        vegaEmbed(div, spec, { actions: false });
+        
+        }
+       }
+       drawCharts();
+       </script>
+
   </section>
-
-
-
-  <script>
-    vegaEmbed('#Location1', "figure/food_co2.json");
-    vegaEmbed('#Location2', "figure/chart_example1.vl.json");
-    vegaEmbed('#Location3', "figure/nuclear_power.json");
-    // week 2
-    vegaEmbed('#Location4', "figure/tyre_strat.json");
-    vegaEmbed('#Location5',"figure/pollutant_2011-2022_2.json");
-    // week 3
-    vegaEmbed('#Location6', "figure/health_spending.json");
-    vegaEmbed('#Location7',"figure/life_expect.json");
-    // week 4
-    vegaEmbed('#Location8', "figure/andaman.json");
-    // week 5
-    vegaEmbed('#Location9', "figure/wealth_ncd.json");
-    // vegaEmbed('#Location10', "");
-  </script>
       
   </main>
 
