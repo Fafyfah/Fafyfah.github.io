@@ -192,6 +192,24 @@
     <a href="DevolutionDashboard.html">page</a>
     
   </section>
+
+  <!-- Week 7 -->
+   <section>
+    <h2>Week 7: Maps and choropleths</h2>
+    <p>Produce two maps covers UK devolved nations or English devolved regions</p>
+
+    <a href="https://colab.research.google.com/drive/11bGPzJPnxsc2RY3Eq6Ip6Gy2TmmQVMSf?usp=sharing">Notebook</a>
+
+    <div class="charts">
+      <div class="chart">
+        <figure id="Location10"></figure>
+        <p class="credit">Source: Department for Energy Security and Net Zero, <a href="https://www.ons.gov.uk/explore-local-statistics/indicators/greenhouse-gas-emissions">greenhouse gas emissions per person, 2024, accessed 21 December 2026.</a></p>
+      </div>
+      <div class="chart">
+        <figure id="Location11">Source: NASA Fire Information for Resource Management System (FIRMS), VIIRS S-NPP standard processing data, 2024, accessed via the FIRMS API on 21 December 2026.</figure>
+      </div>
+    </div>
+   </section>  
     
 
   <script>
@@ -208,6 +226,9 @@
     vegaEmbed('#Location8', "figure/andaman.json");
     // week 5
     vegaEmbed('#Location9', "figure/wealth_ncd.json");
+    // week 7
+    vegaEmbed('#Location10', "figure/cc7/wales_emissions_map.json");
+    vegaEmbed('#Location11', "figure/cc7/wales_heat_map.json");
     // vegaEmbed('#Location10', "");
   </script>
       
