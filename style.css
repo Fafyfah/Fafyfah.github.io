@@ -1,4 +1,4 @@
-/* Font: Poppins */
+/* Font: Poppins (loaded here, so you don't need a <link> in every page) */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
 /* Colours & sizes */
@@ -11,7 +11,7 @@
   --arrow:  #c4c9d1;   /* grey triangles */
 
   --header-h: 96px;    /* height of the fixed header */
-  --page-w:   1400px;
+  --page-w:   1400px;  /* max width of header line and content */
 }
 
 * {
@@ -24,29 +24,29 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 1.5;
+  padding-top: var(--header-h);   /* room for the fixed header */
 
-  padding-top: var(--header-h);
-  min-height: 100vh;        /* page is at least as tall as the screen */
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;   /* stack main and footer vertically */
-  
+  flex-direction: column;
 }
 
 a {
   color: inherit;
 }
 
-/* ---------- Header (fixed) ---------- */
+/* ---------- Header (fixed: stays at the top when you scroll) ---------- */
 header.top {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: var(--header-h);
-  background: var(--bg);
+  background: var(--bg);   /* solid, so content scrolls *under* it */
   z-index: 100;
 }
 
+/* the row inside the header: name on the left, links on the right */
 .top-inner {
   width: 90%;                  /* 5% space on each side */
   max-width: var(--page-w);
@@ -55,7 +55,7 @@ header.top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);   /* the grey line */
 }
 
 /* Home page: links in the middle, no name */
@@ -71,7 +71,7 @@ header.top.home .top-inner {
 
 nav {
   display: flex;
-  gap: clamp(28px, 10vw, 160px);  
+  gap: clamp(28px, 10vw, 160px);   /* bigger gaps on wide screens */
 }
 
 nav a {
@@ -217,7 +217,7 @@ h1 {
   padding: 0 28px 28px;
 }
 
-/* Grid = 2 equal columns.*/
+/* Grid = 2 equal columns. Charts fill them left to right. */
 .charts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -237,6 +237,39 @@ h1 {
   font-size: 12px;
 }
 
+/* ---------- Footer (sits at the end of the page) ---------- */
+footer {
+  background: var(--bg);
+  border-top: 2px solid var(--line);
+  padding: 16px 24px;
+  font-size: 12px;
+  line-height: 1.4;
+  display: flex;
+  justify-content: center;
+}
+
+footer ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+/* the little grey triangles before Mail / LinkedIn */
+footer li::before {
+  content: "\25B6";
+  color: var(--arrow);
+  font-size: 10px;
+  margin-right: 8px;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Devolution dashboard ---------- */
 
 /* white box holding the checkboxes */
@@ -246,17 +279,17 @@ h1 {
   padding: 16px 20px;
   margin: 16px 0 24px;
   display: flex;
-  flex-wrap: wrap;          /* checkboxes wrap onto new lines */
-  gap: 8px 24px;            /* space between rows / between boxes */
+  flex-wrap: wrap;
+  gap: 8px 24px;
   font-size: 14px;
 }
 
 .control-card label {
   cursor: pointer;
-  white-space: nowrap;      /* keeps "North East" together */
+  white-space: nowrap;
 }
 
-/* grey out regions once 6 are chosen */
+/* grey out regions you can't tick once 6 are chosen */
 .control-card label:has(input:disabled) {
   color: #aaa;
   cursor: not-allowed;
@@ -276,42 +309,14 @@ h1 {
   padding: 12px 16px;
 }
 
-/* ---------- Footer ---------- */
-footer {
-  background: var(--bg);
-  border-top: 2px solid var(--line);
-  padding: 16px 24px;
-  font-size: 12px;
-  line-height: 1.4;
-  display: flex;
-  justify-content: center;
-}
-
-footer ul {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-/* the grey triangles in footer */
-footer li::before {
-  content: "\25B6";
-  color: var(--arrow);
-  font-size: 10px;
-  margin-right: 8px;
-}
-
-footer a {
-  text-decoration: none;
-}
-
-footer a:hover {
-  text-decoration: underline;
+#grid .vega-embed {
+  width: 100%;
 }
 
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
-  .charts {
+  .charts,
+  #grid {
     grid-template-columns: 1fr;   /* stack charts in one column */
   }
 
@@ -330,9 +335,5 @@ footer a:hover {
 
   .week-body {
     padding: 0 18px 20px;
-  }
-
-  #grid {
-    grid-template-columns: 1fr;
   }
 }
