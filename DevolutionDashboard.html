@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PP434 Portfolio</title>
+  <title>Devolution dashboard</title>
 
   <link rel="stylesheet" href="style.css">
 
@@ -11,44 +11,28 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
-  <style>
-  #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  #grid > div { width: 100%; min-width: 0;}
-  .control-card, .chart {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
-  padding: 16px;
-  }
-  #checkboxes label { display: inline-block; margin-right: 12px; }
-  .chart { box-sizing: border-box; }
-  #grid { margin-top: 20px; }
-  .chart > div { width: 100%; }
-  body { background: #f7f8fa; }
-  </style>
-  
 </head>
-  
+
 <body>
 
   <!-- Header -->
   <header class="top">
-    <!-- navigation -->
-    <nav>
-      <a href="index.html" class="pill yellow">HOME</a>
-      <a href="projects.html" class="pill red current">Projects</a>
-      <a href="https://github.com/fafyfah" class="pill green">GitHub</a>
-    </nav>
+    <div class="top-inner">
+      <a href="index.html" class="brand">Fah.</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="current">Projects</a>
+        <a href="https://github.com/fafyfah">GitHub</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="wide">
+  <main>
 
-  <section>
+  <div class="page-title">
      <h1>UK devolution dashboard - <span style="color: #86d0bb">loops</span></h1>   
      <p class="intro">An automated dashboard for building charts from the ....</p>
-  </section>
+  </div>
 
   <section>
     <h3>Economic activity rate across UK regions</h3>
@@ -138,11 +122,13 @@
 
   <!-- FOOTER -->
   <footer>
-    <strong>Contact</strong>
-    <ul>
-      <li><a href="mailto:a.rinnanont@lse.ac.uk">mail</a></li>
-      <li><a href="https://www.linkedin.com/in/your-name">linkedin</a></li>
-    </ul>
+    <div>
+      <strong>Contact</strong>
+      <ul>
+        <li><a href="mailto:a.rinnanont@lse.ac.uk">Mail</a></li>
+        <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
+      </ul>
+    </div>
   </footer>
 
    
