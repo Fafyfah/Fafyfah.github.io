@@ -11,207 +11,205 @@
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-  
 </head>
-  
+
 <body>
 
   <!-- Header -->
   <header class="top">
-    <!-- navigation -->
-    <nav>
-      <a href="index.html" class="pill yellow">HOME</a>
-      <a href="projects.html" class="pill red current">Projects</a>
-      <a href="https://github.com/fafyfah" class="pill green">GitHub</a>
-    </nav>
+    <div class="top-inner">
+      <a href="index.html" class="brand">Fah.</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="current">Projects</a>
+        <a href="https://github.com/fafyfah">GitHub</a>
+      </nav>
+    </div>
   </header>
 
-  <main class="wide">
+  <main>
 
-  <section>
-     <h1>PP434 - Portfolio</h1>
-     <p class="intro">This page is the portfolio for PP434 class.</p>
-  </section>
+  <div class="page-title">
+    <h1>PP434 - Portfolio</h1>
+    <p class="intro">This page is the portfolio for PP434 class.</p>
+  </div>
 
   <!-- Week 1 -->
-  <section>
-    <h2>Week 1: Embedding existing charts</h2>
-    <p>Hosting three existing charts from various sources.</p>
+  <details class="week" open>
+    <summary>Week 1: Embedding existing charts</summary>
+    <div class="week-body">
+      <p>Hosting three existing charts from various sources.</p>
 
-    <div class="charts">
+      <div class="charts">
+        <div class="chart">
+          <h4>Chart A: Food-related Emissions</h4>
+          <p>A chart showing greenhouse gas emissions per kg of food, split by supply chain stage.</p>
+          <figure id="Location1"></figure>
+          <p class="credit"><a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener">source</a></p>
+        </div>
 
-      <div class="chart">
-        <h4>Chart A: Food-related Emissions</h4>
-        <p>A chart showing greenhouse gas emissions per kg of food, split by supply chain stage.</p>
-        <figure id="Location1"></figure>
-        <p class="credit"><a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener">source</a></p>
+        <div class="chart">
+          <h4>Chart B: Decades of US Inflation Volatility</h4>
+          <p>An interactive chart of the U.S. annual inflation rate.</p>
+          <figure id="Location2"></figure>
+          <p class="credit"><a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener">source</a></p>
+        </div>
+
+        <div class="chart">
+          <h4>Chart C: UK Nuclear Output Changes</h4>
+          <p>A chart showing UK nuclear power output over time, built with the Economics Observatory Data Hub</p>
+          <figure id="Location3"></figure>
+          <p class="credit">Source: <a href="https://www.economicsobservatory.com/explore" target="_blank" rel="noopener">Economics Observatory Data Hub</a></p>
+        </div>
       </div>
-
-      <div class="chart">
-        <h4>Chart B: Decades of US Inflation Volatility</h4>
-        <p>An interactive chart of the U.S. annual inflation rate.</p>
-        <figure id="Location2"></figure>
-        <p class="credit"><a href="https://rdeconomist.github.io/library" target="_blank" rel="noopener">source</a></p>
-      </div>
-
-      <div class="chart">
-        <h4>Chart C: UK Nuclear Output Changes</h4>
-        <p>A chart showing UK nuclear power output over time, built with the Economics Observatory Data Hub</p>
-        <figure id="Location3"></figure>
-        <p class="credit">Source: <a href="https://www.economicsobservatory.com/explore" target="_blank" rel="noopener">Economics Observatory Data Hub</a></p>
-      </div>
-
     </div>
-  </section>
+  </details>
 
   <!-- Week 2 -->
-  <section>
-    <h2>Week 2: Create visualisations</h2>
-    <p>Create two visualisations of our own.</p>
+  <details class="week">
+    <summary>Week 2: Create visualisations</summary>
+    <div class="week-body">
+      <p>Create two visualisations of our own.</p>
 
-    <div class="charts">
-      
-      <!-- <div class="chart">
-        <h4>Chart A: E-Commerce Retail Sales</h4>
-        <p>description</p>
-        <figure id="Location4"></figure>
-        <p class="credit">Data source: https://fred.stlouisfed.org/series/ECOMSA</p>
-      </div> -->
+      <div class="charts">
+        <div class="chart">
+          <h4>Tyre Strategies of the Top 5 at the 2026 British GP</h4>
+          <p>This stacked bar chart shows how many laps each of the top five finishers ran on each tyre compound at Silverstone.
+            Most of them switched to softs for the final laps after a late Virtual Safety Car, triggered by Max Verstappen’s crash at Stowe corner,
+            except George Russell who stayed on his original one-stop strategy.</p>
+          <figure id="Location4"></figure>
+          <p class="credit">Data source: FastF1 Python library,
+            <a href="https://github.com/theOehrly/Fast-F1" target="_blank" rel="noopener">https://github.com/theOehrly/Fast-F1</a>.
+            Race data from Formula 1 live timing, accessed 10 October 2026.</p>
+        </div>
 
-      <div class="chart">
-        <h4>Tyre Strategies of the Top 5 at the 2026 British GP</h4>
-        <p>This stacked bar chart shows how many laps each of the top five finishers ran on each tyre compound at Silverstone. 
-          Most of them switched to softs for the final laps after a late Virtual Safety Car, triggered by Max Verstappen’s crash at Stowe corner,
-          except George Russell who stayed on his original one-stop strategy.</p>
-        <figure id="Location4"></figure>
-        <p class="credit">Data source: FastF1 Python library,
-          <a href="https://github.com/theOehrly/Fast-F1" target="_blank" rel="noopener">https://github.com/theOehrly/Fast-F1</a>.
-          Race data from Formula 1 live timing, accessed 10 October 2026.</p>
+        <div class="chart">
+          <h4>Trends in Five Pollutant Releases, 2011-2022</h4>
+          <p>This chart compares how releases of five pollutants changed between 2011 and 2022. The values are rebased to 2011 = 100, so the chart shows relative change.
+            Four of the five pollutants ended 2022 below their 2011 level, with nitrogen oxides falling the most.
+            Ammonia is the exception: it rose until 2018 and, although it has since fallen, was still above its 2011 level in 2022.</p>
+          <p>The data covers air and water releases reported to seven national and regional PRTRs (39 countries) and does not include releases to land or all pollutants and registers.</p>
+          <figure id="Location5"></figure>
+          <p class="credit">Data source: OECD,
+            <a href="https://www.oecd.org/en/topics/monitoring-and-preventing-industrial-pollution.html" target="_blank" rel="noopener">Monitoring and preventing industrial pollution</a>
+            (OECD PRTR Data Explorer), accessed 9 October 2026.</p>
+        </div>
       </div>
-
-      <div class="chart">
-        <h4>Trends in Five Pollutant Releases, 2011-2022</h4>
-        <p>This chart compares how releases of five pollutants changed between 2011 and 2022. The values are rebased to 2011 = 100, so the chart shows relative change.
-          Four of the five pollutants ended 2022 below their 2011 level, with nitrogen oxides falling the most.
-          Ammonia is the exception: it rose until 2018 and, although it has since fallen, was still above its 2011 level in 2022.</p>
-        <p>The data covers air and water releases reported to seven national and regional PRTRs (39 countries) and does not include releases to land or all pollutants and registers.</p>
-        <figure id="Location5"></figure>
-        <p class="credit">Data source: OECD, 
-          <a href="https://www.oecd.org/en/topics/monitoring-and-preventing-industrial-pollution.html" target="_blank" rel="noopener">Monitoring and preventing industrial pollution</a> 
-          (OECD PRTR Data Explorer), accessed 9 October 2026.</p>
-      </div>
-
     </div>
-  </section>
+  </details>
 
   <!-- Week 3 -->
-  <section>
-    <h2>Week 3: Policy Debate</h2>
-    <p>Produce two charts that support or refute a topic of policy debate.</p>
-    <h4><b>Policy Topic</b>: As public health spending takes up a growing share of GDP, should the UK government spend even more on health?</h4>
-    
-    <div class="charts">
-      <div class="chart">
-        <figure id="Location6"></figure>
-      </div>
+  <details class="week">
+    <summary>Week 3: Policy Debate</summary>
+    <div class="week-body">
+      <p>Produce two charts that support or refute a topic of policy debate.</p>
+      <h4><b>Policy Topic</b>: As public health spending takes up a growing share of GDP, should the UK government spend even more on health?</h4>
 
-      <div class="chart">
-        <figure id="Location7"></figure>
+      <div class="charts">
+        <div class="chart">
+          <figure id="Location6"></figure>
+        </div>
+        <div class="chart">
+          <figure id="Location7"></figure>
+        </div>
       </div>
+      <p><b>Comment</b>: The US spends a higher share of GDP on health yet has lower life expectancy.
+        Spending more doesn’t ensure better health; it could depend on other factors, such as how the money is allocated.</p>
+      <p class="credit">Data source: World Bank,
+        <a href="https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?end=2024&locations=GB-US&start=2000&view=chart" target="_blank" rel="noopener">Current health expenditure (% of GDP)</a>
+        and <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN?end=2024&locations=GB-US&start=1960&view=chart" target="_blank" rel="noopener">Life expectancy at birth, total (years)</a>, accessed 23 October 2026.</p>
     </div>
-    <p><b>Comment</b>: The US spends a higher share of GDP on health yet has lower life expectancy. 
-      Spending more doesn’t ensure better health; it could depend on other factors, such as how the money is allocated.</p>
-    <p class="credit">Data source: World Bank, 
-          <a href="https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS?end=2024&locations=GB-US&start=2000&view=chart" target="_blank" rel="noopener">Current health expenditure (% of GDP)</a> 
-          and <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN?end=2024&locations=GB-US&start=1960&view=chart" target="=_blank" rel="noopener">Life expectancy at birth, total (years)</a>, accessed 23 October 2026.</p>
-  </section>
+  </details>
 
   <!-- Week 4 -->
-  <section>
-    <h2>Week 4: Replication</h2>
-    <p>Re-create, then improve, someone else’s chart</p>
+  <details class="week">
+    <summary>Week 4: Replication</summary>
+    <div class="week-body">
+      <p>Re-create, then improve, someone else’s chart</p>
 
-    <div class="charts">
-      <div class="chart">
-        <h4>Original chart</h4>
-        <p>The original chart is “Change in Mean Sea Levels,” filter with Andaman sea, from <a href="https://climatedata.imf.org/pages/climatechange-data">IMF Climate Change Indicators Dashboard</a>. 
-          It shows data from satellite altimeters that have monitored the same ocean surfaces since 1992 (TOPEX/Poseidon, Jason-1, Jason-2 and Jason-3).</p>
-        <img src="figure/andaman_sea.png" alt="IMF chart: Change in Mean Sea Levels" style="width: 100%; height: auto;">
-      </div>
+      <div class="charts">
+        <div class="chart">
+          <h4>Original chart</h4>
+          <p>The original chart is “Change in Mean Sea Levels,” filter with Andaman sea, from <a href="https://climatedata.imf.org/pages/climatechange-data">IMF Climate Change Indicators Dashboard</a>.
+            It shows data from satellite altimeters that have monitored the same ocean surfaces since 1992 (TOPEX/Poseidon, Jason-1, Jason-2 and Jason-3).</p>
+          <img src="figure/andaman_sea.png" alt="IMF chart: Change in Mean Sea Levels" style="width: 100%; height: auto;">
+        </div>
 
-      <div class="chart">
-        <h4>Replication</h4>
-        <p>Improved the chart by combining all satellites into one series since they measure the same things, faded the noisy readings, and added a smoothed trend line to make the overall rise clear.</p>
-        <figure id="Location8"></figure>
+        <div class="chart">
+          <h4>Replication</h4>
+          <p>Improved the chart by combining all satellites into one series since they measure the same things, faded the noisy readings, and added a smoothed trend line to make the overall rise clear.</p>
+          <figure id="Location8"></figure>
+        </div>
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- Week 5 -->
-   <section>
-    <h2>Week 5: Accessing data with API and web scraper</h2>
-    <p>Automated visualisations with API and data scraping.</p>
+  <details class="week">
+    <summary>Week 5: Accessing data with API and web scraper</summary>
+    <div class="week-body">
+      <p>Automated visualisations with API and data scraping.</p>
 
-    <div class="charts">
-      <!-- API task  -->
-       <div class="chart">
-        <h4>API task</h4>
-        <figure id="Location9"></figure>
-        <p>Base url: <a href="https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;SH.DTH.NCOM.ZS?source=2&format=json&date=2019&per_page=1000" target="_blank" rel="noopener">https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;SH.DTH.NCOM.ZS?source=2&format=json&date=2021&per_page=1000</a></p>
-        <p>Elements needed to call the data: <br>
-          - NY.GDP.PCAP.CD for GDP per capita (current US$) <br>
-          - SH.DTH.NCOM.ZS for Cause of death, by non-communicable diseases (% of total)
-          - source=2 <br>
-          - format=json <br>
-          - date=2019 <br>
-          - per_page=1000
-        </p>
-        <p>The data was returned in JSON, in clean format (?)</p>
-        <p class="credit">Data source: World Bank, 
-          <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">GDP per capita (current US$)</a> 
-          and <a href="https://data.worldbank.org/indicator/SH.DTH.NCOM.ZS" target="=_blank" rel="noopener">Cause of death, by non-communicable diseases (% of total)</a>, accessed 28 October 2026.</p>
-       </div>
+      <div class="charts">
+        <!-- API task -->
+        <div class="chart">
+          <h4>API task</h4>
+          <figure id="Location9"></figure>
+          <p>Base url: <a href="https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;SH.DTH.NCOM.ZS?source=2&format=json&date=2019&per_page=1000" target="_blank" rel="noopener">https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;SH.DTH.NCOM.ZS?source=2&format=json&date=2021&per_page=1000</a></p>
+          <p>Elements needed to call the data: <br>
+            - NY.GDP.PCAP.CD for GDP per capita (current US$) <br>
+            - SH.DTH.NCOM.ZS for Cause of death, by non-communicable diseases (% of total) <br>
+            - source=2 <br>
+            - format=json <br>
+            - date=2019 <br>
+            - per_page=1000
+          </p>
+          <p>The data was returned in JSON, in clean format (?)</p>
+          <p class="credit">Data source: World Bank,
+            <a href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD" target="_blank" rel="noopener">GDP per capita (current US$)</a>
+            and <a href="https://data.worldbank.org/indicator/SH.DTH.NCOM.ZS" target="_blank" rel="noopener">Cause of death, by non-communicable diseases (% of total)</a>, accessed 28 October 2026.</p>
+        </div>
 
-      <!-- Data scrapping task -->
-       <div class="chart">
-        <h4>Data scrapping task</h4>
-        <p><b>Link to Google Colab</b>: <a href="https://colab.research.google.com/drive/18MNXz7i4plqO0YF1sMMdWU5nL1ATrHcr?usp=sharing" target="=_blank" rel="noopener">Workbook</a></p>
-        <p><b>Comment</b>: Attempt to web scrapping the tables from <a href="https://www.premierleague.com/en" target="=_blank" rel="noopener">www.premierleague.com/en</a>
-          but the page load data via JavaScript so I have to find the hidden JSON endpoint in DevTools’ Network tab. The data was in wide format.</p>
-         <img src="figure/pl_positions.png" alt="premierleague position changes" style="width: 100%; height: auto;">
-        
-        <p></p>
-       </div>
+        <!-- Data scraping task -->
+        <div class="chart">
+          <h4>Data scraping task</h4>
+          <p><b>Link to Google Colab</b>: <a href="https://colab.research.google.com/drive/18MNXz7i4plqO0YF1sMMdWU5nL1ATrHcr?usp=sharing" target="_blank" rel="noopener">Workbook</a></p>
+          <p><b>Comment</b>: Attempt to web scrapping the tables from <a href="https://www.premierleague.com/en" target="_blank" rel="noopener">www.premierleague.com/en</a>
+            but the page load data via JavaScript so I have to find the hidden JSON endpoint in DevTools’ Network tab. The data was in wide format.</p>
+          <img src="figure/pl_positions.png" alt="premierleague position changes" style="width: 100%; height: auto;">
+        </div>
+      </div>
     </div>
-   </section>
-    
+  </details>
+
   <!-- Week 6 -->
-  <section>
-    <h2>Week 6: Build a UK devolution dashboard with loops</h2>
-    <p>As the title said</p>
-    <a href="DevolutionDashboard.html">page</a>
-    
-  </section>
+  <details class="week">
+    <summary>Week 6: Build a UK devolution dashboard with loops</summary>
+    <div class="week-body">
+      <p>As the title said</p>
+      <a href="DevolutionDashboard.html">page</a>
+    </div>
+  </details>
 
   <!-- Week 7 -->
-   <section>
-    <h2>Week 7: Maps and choropleths</h2>
-    <p>Produce two maps covers UK devolved nations or English devolved regions</p>
+  <details class="week">
+    <summary>Week 7: Maps and choropleths</summary>
+    <div class="week-body">
+      <p>Produce two maps covers UK devolved nations or English devolved regions</p>
+      <a href="https://colab.research.google.com/drive/11bGPzJPnxsc2RY3Eq6Ip6Gy2TmmQVMSf?usp=sharing">Notebook</a>
 
-    <a href="https://colab.research.google.com/drive/11bGPzJPnxsc2RY3Eq6Ip6Gy2TmmQVMSf?usp=sharing">Notebook</a>
-
-    <div class="charts">
-      <div class="chart">
-        <figure id="Location10"></figure>
-        <p class="credit">Source: Department for Energy Security and Net Zero, <a href="https://www.ons.gov.uk/explore-local-statistics/indicators/greenhouse-gas-emissions">greenhouse gas emissions per person, 2024, accessed 21 December 2026.</a></p>
-      </div>
-      <div class="chart">
-        <figure id="Location11"></figure>
-        <p class="credit">Source: NASA Fire Information for Resource Management System (FIRMS), VIIRS S-NPP standard processing data, 2024, accessed via the FIRMS API on 21 December 2026.</p>
+      <div class="charts">
+        <div class="chart">
+          <figure id="Location10"></figure>
+          <p class="credit">Source: Department for Energy Security and Net Zero, <a href="https://www.ons.gov.uk/explore-local-statistics/indicators/greenhouse-gas-emissions">greenhouse gas emissions per person, 2024, accessed 21 December 2026.</a></p>
+        </div>
+        <div class="chart">
+          <figure id="Location11"></figure>
+          <p class="credit">Source: NASA Fire Information for Resource Management System (FIRMS), VIIRS S-NPP standard processing data, 2024, accessed via the FIRMS API on 21 December 2026.</p>
+        </div>
       </div>
     </div>
-   </section>  
-    
+  </details>
 
   <script>
     vegaEmbed('#Location1', "figure/food_co2.json");
@@ -219,10 +217,10 @@
     vegaEmbed('#Location3', "figure/nuclear_power.json");
     // week 2
     vegaEmbed('#Location4', "figure/tyre_strat.json");
-    vegaEmbed('#Location5',"figure/pollutant_2011-2022_2.json");
+    vegaEmbed('#Location5', "figure/pollutant_2011-2022_2.json");
     // week 3
     vegaEmbed('#Location6', "figure/health_spending.json");
-    vegaEmbed('#Location7',"figure/life_expect.json");
+    vegaEmbed('#Location7', "figure/life_expect.json");
     // week 4
     vegaEmbed('#Location8', "figure/andaman.json");
     // week 5
@@ -230,20 +228,27 @@
     // week 7
     vegaEmbed('#Location10', "figure/cc7/wales_emissions_map.json");
     vegaEmbed('#Location11', "figure/cc7/wales_heat_map.json");
-    // vegaEmbed('#Location10', "");
+
+    // When a week box opens, tell the charts to resize
+    document.querySelectorAll('details.week').forEach(function (box) {
+      box.addEventListener('toggle', function () {
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
   </script>
-      
+
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <strong>Contact</strong>
-    <ul>
-      <li><a href="mailto:a.rinnanont@lse.ac.uk">mail</a></li>
-      <li><a href="https://www.linkedin.com/in/your-name">linkedin</a></li>
-    </ul>
+    <div>
+      <strong>Contact</strong>
+      <ul>
+        <li><a href="mailto:a.rinnanont@lse.ac.uk">Mail</a></li>
+        <li><a href="https://www.linkedin.com/in/your-name">LinkedIn</a></li>
+      </ul>
+    </div>
   </footer>
 
-   
 </body>
 </html>
