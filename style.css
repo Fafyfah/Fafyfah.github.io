@@ -237,6 +237,45 @@ h1 {
   font-size: 12px;
 }
 
+/* ---------- Devolution dashboard ---------- */
+
+/* white box holding the checkboxes */
+.control-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  display: flex;
+  flex-wrap: wrap;          /* checkboxes wrap onto new lines */
+  gap: 8px 24px;            /* space between rows / between boxes */
+  font-size: 14px;
+}
+
+.control-card label {
+  cursor: pointer;
+  white-space: nowrap;      /* keeps "North East" together */
+}
+
+/* grey out regions once 6 are chosen */
+.control-card label:has(input:disabled) {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* the charts: 3 per row */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* each chart sits in its own white box */
+#grid .chart {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
 /* ---------- Footer ---------- */
 footer {
   background: var(--bg);
@@ -291,5 +330,9 @@ footer a:hover {
 
   .week-body {
     padding: 0 18px 20px;
+  }
+
+  #grid {
+    grid-template-columns: 1fr;
   }
 }
